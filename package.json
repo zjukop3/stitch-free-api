@@ -1,0 +1,39 @@
+{
+  "name": "stitch-free-api",
+  "version": "0.1.0",
+  "description": "OpenAI-compatible API bridge for Google Stitch UI generation (via the Stitch MCP server).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "stitch-free-api": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "stitch",
+    "mcp",
+    "openai",
+    "openai-compatible",
+    "agent-skills",
+    "ui-generation",
+    "design",
+    "bridge"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc --outDir dist --rootDir src --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck src/index.ts src/stitch-mcp.ts",
+    "typecheck": "tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck src/index.ts src/stitch-mcp.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
